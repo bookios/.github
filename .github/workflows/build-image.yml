@@ -1,0 +1,94 @@
+# Reusable: build one container image for linux/arm64 and push it to the shared ECR.
+#
+#   jobs:
+#     image:
+#       permissions: { contents: read, id-token: write }
+#       uses: bookios/.github/.github/workflows/build-image.yml@main
+#       with:
+#         image: bookios/spine
+#         target: spine          # optional Dockerfile stage
+#         context: .             # optional
+#
+# Tags: main -> sha-<short commit>; tag v1.2.3 -> 1.2.3. ECR tags are immutable.
+name: build-image
+
+on:
+  workflow_call:
+    inputs:
+      image:
+        description: ECR repository, e.g. bookios/spine
+        required: true
+        type: string
+      context:
+        required: false
+        type: string
+        default: "."
+      dockerfile:
+        description: Path to the Dockerfile (default <context>/Dockerfile)
+        required: false
+        type: string
+        default: ""
+      target:
+        required: false
+        type: string
+        default: ""
+      runner:
+        description: Runner label; an arm64 runner skips emulation
+        required: false
+        type: string
+        default: ubuntu-latest
+    outputs:
+      tags:
+        value: ${{ jobs.build.outputs.tags }}
+
+permissions:
+  contents: read
+  id-token: write
+
+env:
+  AWS_REGION: eu-central-1
+  REGISTRY: 574724723558.dkr.ecr.eu-central-1.amazonaws.com
+  PUSH_ROLE: arn:aws:iam::574724723558:role/bookios-github-push
+
+jobs:
+  build:
+    runs-on: ${{ inputs.runner }}
+    outputs:
+      tags: ${{ steps.meta.outputs.tags }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ env.PUSH_ROLE }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - uses: aws-actions/amazon-ecr-login@v2
+
+      - uses: docker/setup-qemu-action@v3
+        if: ${{ !contains(inputs.runner, 'arm') }}
+        with:
+          platforms: arm64
+
+      - uses: docker/setup-buildx-action@v3
+
+      - id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ${{ env.REGISTRY }}/${{ inputs.image }}
+          tags: |
+            type=sha,prefix=sha-,enable=${{ github.ref == 'refs/heads/main' }}
+            type=semver,pattern={{version}}
+
+      - uses: docker/build-push-action@v6
+        with:
+          context: ${{ inputs.context }}
+          file: ${{ inputs.dockerfile != '' && inputs.dockerfile || format('{0}/Dockerfile', inputs.context) }}
+          target: ${{ inputs.target }}
+          platforms: linux/arm64
+          push: true
+          provenance: false
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha,scope=${{ inputs.image }}
+          cache-to: type=gha,mode=max,scope=${{ inputs.image }}

@@ -10,15 +10,12 @@ GitHub'ın özel organizasyon reposu. Buradaki dosyalar, kendine ait dosyası ol
 
 ## İçinde neler var
 
-Planlanan yapı:
-
 ```
-.github/ISSUE_TEMPLATE/       hata bildirimi, özellik isteği
+.github/workflows/build-image.yml   reusable: build ARM64 image, push to ECR through OIDC
+.github/workflows/tofu-check.yml    reusable: tofu fmt + validate on pull requests
 .github/pull_request_template.md
-.github/workflows/            yeniden kullanılabilir iş akışları: ARM64 image derle → ECR,
-                              OpenTofu planını PR yorumu olarak yaz, lint ve testler
-CONTRIBUTING.md               branch'ler, commit'ler, review'lar
-profile/README.md             github.com/bookios'un public yüzü
+CONTRIBUTING.md                     branches, commits, reviews
+profile/README.md                   the public face of github.com/bookios
 ```
 
 ## Bu reponun kuralları
@@ -31,8 +28,8 @@ profile/README.md             github.com/bookios'un public yüzü
 - `main` korumalıdır: her değişiklik 1 onaylı pull request ile, imzalı commit'lerle ve squash merge ile gelir.
 - Branch adları: `feat/…`, `fix/…`, `docs/…`, `chore/…`.
 - Commit mesajları: kısa, emir kipinde ve İngilizce (`Add dev VPC`, `Fix NAT route`).
-- **Git'e asla gizli bilgi (secret) girmez.** Kişisel şifreler Bitwarden'da, makine şifreleri OpenBao'da durur.
-- İç araçlara yalnızca VPN (`gate.bookios.com`) üzerinden erişilir ve Keycloak ile giriş yapılır.
+- **Git'e asla gizli bilgi (secret) girmez.** Kişisel şifreler Bitwarden'da, servis şifreleri AWS Secrets Manager'da durur.
+- İç araçlara yalnızca VPN (`gate.bookios.com`) üzerinden erişilir.
 
 ## İlgili repolar
 
@@ -48,4 +45,4 @@ profile/README.md             github.com/bookios'un public yüzü
 
 ## Durum
 
-Boş.
+Workflow'lar, PR şablonu, katkı rehberi ve profil hazır.

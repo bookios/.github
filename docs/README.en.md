@@ -10,15 +10,12 @@ GitHub's special organization repo. Files here apply to every repo in `bookios` 
 
 ## What's inside
 
-Planned layout:
-
 ```
-.github/ISSUE_TEMPLATE/       bug report, feature request
+.github/workflows/build-image.yml   reusable: build ARM64 image, push to ECR through OIDC
+.github/workflows/tofu-check.yml    reusable: tofu fmt + validate on pull requests
 .github/pull_request_template.md
-.github/workflows/            reusable workflows: build ARM64 image → ECR,
-                              OpenTofu plan as a PR comment, lint and tests
-CONTRIBUTING.md               branches, commits, reviews
-profile/README.md             the public face of github.com/bookios
+CONTRIBUTING.md                     branches, commits, reviews
+profile/README.md                   the public face of github.com/bookios
 ```
 
 ## Rules for this repo
@@ -31,8 +28,8 @@ profile/README.md             the public face of github.com/bookios
 - `main` is protected: every change goes through a pull request with 1 approval, signed commits, squash merge.
 - Branch names: `feat/…`, `fix/…`, `docs/…`, `chore/…`.
 - Commit messages: short, imperative, in English (`Add dev VPC`, `Fix NAT route`).
-- **No secrets in Git, ever.** People's secrets live in Bitwarden, machine secrets in OpenBao.
-- Internal tools are reachable only through the VPN (`gate.bookios.com`) and log in with Keycloak.
+- **No secrets in Git, ever.** People's secrets live in Bitwarden, workload secrets in AWS Secrets Manager.
+- Internal tools are reachable only through the VPN (`gate.bookios.com`).
 
 ## Related repos
 
@@ -48,4 +45,4 @@ profile/README.md             the public face of github.com/bookios
 
 ## Status
 
-Empty.
+Workflows, PR template, contribution guide and profile in place.

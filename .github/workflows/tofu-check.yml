@@ -1,0 +1,34 @@
+# Reusable: format and validate OpenTofu stacks on a pull request (no cloud access).
+# Plans and applies run from a platform engineer's machine through SSO (Taskfile).
+name: tofu-check
+
+on:
+  workflow_call:
+    inputs:
+      tofu-version:
+        required: false
+        type: string
+        default: "1.10.7"
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: opentofu/setup-opentofu@v1
+        with:
+          tofu_version: ${{ inputs.tofu-version }}
+      - name: Format
+        run: tofu fmt -check -recursive -diff
+      - name: Validate every stack
+        run: |
+          set -e
+          for d in stacks/*/; do
+            echo "::group::$d"
+            tofu -chdir="$d" init -backend=false -input=false >/dev/null
+            tofu -chdir="$d" validate
+            echo "::endgroup::"
+          done
