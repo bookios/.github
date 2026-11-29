@@ -10,15 +10,12 @@
 
 ## Что внутри
 
-Планируемая структура:
-
 ```
-.github/ISSUE_TEMPLATE/       сообщение об ошибке, запрос функции
+.github/workflows/build-image.yml   reusable: build ARM64 image, push to ECR through OIDC
+.github/workflows/tofu-check.yml    reusable: tofu fmt + validate on pull requests
 .github/pull_request_template.md
-.github/workflows/            переиспользуемые процессы: сборка образа ARM64 → ECR,
-                              план OpenTofu комментарием в PR, линт и тесты
-CONTRIBUTING.md               ветки, коммиты, ревью
-profile/README.md             публичное лицо github.com/bookios
+CONTRIBUTING.md                     branches, commits, reviews
+profile/README.md                   the public face of github.com/bookios
 ```
 
 ## Правила этого репозитория
@@ -31,8 +28,8 @@ profile/README.md             публичное лицо github.com/bookios
 - `main` защищена: любое изменение проходит через pull request с 1 одобрением, подписанные коммиты и squash merge.
 - Имена веток: `feat/…`, `fix/…`, `docs/…`, `chore/…`.
 - Сообщения коммитов: коротко, в повелительном наклонении, на английском (`Add dev VPC`, `Fix NAT route`).
-- **Никаких секретов в Git.** Личные пароли хранятся в Bitwarden, секреты сервисов — в OpenBao.
-- Внутренние инструменты доступны только через VPN (`gate.bookios.com`), вход — через Keycloak.
+- **Никаких секретов в Git.** Личные пароли хранятся в Bitwarden, секреты сервисов — в AWS Secrets Manager.
+- Внутренние инструменты доступны только через VPN (`gate.bookios.com`).
 
 ## Связанные репозитории
 
@@ -48,4 +45,4 @@ profile/README.md             публичное лицо github.com/bookios
 
 ## Статус
 
-Пусто.
+Workflow, шаблон PR, руководство и профиль готовы.
