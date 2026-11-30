@@ -1,0 +1,19 @@
+# Weekly, grouped dependency updates (one PR per ecosystem and week).
+# Security fixes come as their own grouped PR as soon as GitHub knows about them.
+version: 2
+updates:
+  # Actions: majors allowed (old majors stop running on GitHub's runners).
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:00"
+      timezone: Europe/Istanbul
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: chore
+      include: scope
+    groups:
+      all:
+        patterns: ["*"]
