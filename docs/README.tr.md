@@ -45,4 +45,4 @@ profile/README.md                   the public face of github.com/bookios
 
 ## Durum
 
-Workflow'lar, PR şablonu, katkı rehberi ve profil hazır.
+Workflow'lar, PR şablonu, katkı rehberi, profil ve Dependabot hazır.
