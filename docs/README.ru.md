@@ -45,4 +45,4 @@ profile/README.md                   the public face of github.com/bookios
 
 ## Статус
 
-Workflow, шаблон PR, руководство и профиль готовы.
+Workflow, шаблон PR, руководство, профиль и Dependabot готовы.

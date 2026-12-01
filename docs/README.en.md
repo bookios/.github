@@ -45,4 +45,4 @@ profile/README.md                   the public face of github.com/bookios
 
 ## Status
 
-Workflows, PR template, contribution guide and profile in place.
+Workflows, PR template, contribution guide, profile and Dependabot in place.
