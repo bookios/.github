@@ -9,7 +9,7 @@
 #         target: spine          # optional Dockerfile stage
 #         context: .             # optional
 #
-# Tags: main -> sha-<short commit>; tag v1.2.3 -> 1.2.3. ECR tags are immutable.
+# Tags: main -> sha-<short commit>; tag v1.2.3 -> 1.2.3 (never "latest"). ECR tags are immutable.
 name: build-image
 
 on:
@@ -76,6 +76,9 @@ jobs:
         uses: docker/metadata-action@v5
         with:
           images: ${{ env.REGISTRY }}/${{ inputs.image }}
+          # No moving "latest" tag: ECR tags are immutable, and deploys name exact versions.
+          flavor: |
+            latest=false
           tags: |
             type=sha,prefix=sha-,enable=${{ github.ref == 'refs/heads/main' }}
             type=semver,pattern={{version}}
