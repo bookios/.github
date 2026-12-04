@@ -10,6 +10,8 @@
 #         context: .             # optional
 #
 # Tags: main -> sha-<short commit>; tag v1.2.3 -> 1.2.3 (never "latest"). ECR tags are immutable.
+# After the push the image is scanned (Trivy, pinned by commit); a CRITICAL CVE with a fix or
+# a secret baked into the image fails the run, so a release never picks that image up.
 name: build-image
 
 on:
@@ -83,7 +85,8 @@ jobs:
             type=sha,prefix=sha-,enable=${{ github.ref == 'refs/heads/main' }}
             type=semver,pattern={{version}}
 
-      - uses: docker/build-push-action@v6
+      - id: build
+        uses: docker/build-push-action@v6
         with:
           context: ${{ inputs.context }}
           file: ${{ inputs.dockerfile != '' && inputs.dockerfile || format('{0}/Dockerfile', inputs.context) }}
@@ -95,3 +98,15 @@ jobs:
           labels: ${{ steps.meta.outputs.labels }}
           cache-from: type=gha,scope=${{ inputs.image }}
           cache-to: type=gha,mode=max,scope=${{ inputs.image }}
+
+      - name: Scan the pushed image
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          version: v0.76.1
+          image-ref: ${{ env.REGISTRY }}/${{ inputs.image }}@${{ steps.build.outputs.digest }}
+          scanners: vuln,secret
+          severity: CRITICAL
+          ignore-unfixed: true
+          exit-code: "1"
+        env:
+          TRIVY_PLATFORM: linux/arm64
