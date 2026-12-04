@@ -1,0 +1,54 @@
+# Reusable: scan a repository for leaked secrets, vulnerable dependencies and risky config.
+#
+#   jobs:
+#     security:
+#       uses: bookios/.github/.github/workflows/security-scan.yml@main
+#
+# Fails on: any secret (keys, tokens, passwords) and CRITICAL dependency CVEs that have a fix.
+# Reports only: misconfigurations (Dockerfile, Kubernetes, Helm, OpenTofu) at HIGH and CRITICAL.
+# Trivy is pinned by commit: tags of trivy-action 0.0.1-0.34.2 were hijacked in March 2026.
+name: security-scan
+
+on:
+  workflow_call:
+    inputs:
+      path:
+        description: Folder to scan
+        required: false
+        type: string
+        default: "."
+
+permissions:
+  contents: read
+
+env:
+  TRIVY_VERSION: v0.76.1
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Secrets and vulnerable dependencies
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          version: ${{ env.TRIVY_VERSION }}
+          scan-type: fs
+          scan-ref: ${{ inputs.path }}
+          scanners: secret,vuln
+          severity: CRITICAL
+          ignore-unfixed: true
+          exit-code: "1"
+          skip-dirs: node_modules,.git
+
+      - name: Misconfigurations (report)
+        if: ${{ !cancelled() }}
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          version: ${{ env.TRIVY_VERSION }}
+          scan-type: config
+          scan-ref: ${{ inputs.path }}
+          severity: HIGH,CRITICAL
+          exit-code: "0"
+          skip-setup-trivy: true
