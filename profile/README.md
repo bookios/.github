@@ -12,4 +12,5 @@ Listen, read and share books together. Turkey first.
 | fenestra | Website (Next.js) |
 | tabularium | Backoffice UI and API |
 | auris | iOS and Android apps |
-| codex | Handbook: onboarding, runbooks, decisions |
+| codex | Handbook: onboarding, runbooks, decisions, platform reference |
+| signal | Office network handbook (modem, Wi-Fi, extender) |
