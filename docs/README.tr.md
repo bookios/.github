@@ -43,7 +43,6 @@ profile/README.md                   the public face of github.com/bookios
 - [`gubernator`](https://github.com/bookios/gubernator): dağıtımlar (Argo CD)
 - [`formae`](https://github.com/bookios/formae): Helm chart'ları
 - [`cor`](https://github.com/bookios/cor): backend: spine API ve worker'lar
-- [`fenestra`](https://github.com/bookios/fenestra): web sitesi
 - [`tabularium`](https://github.com/bookios/tabularium): backoffice
 - [`auris`](https://github.com/bookios/auris): mobil uygulama
 - [`codex`](https://github.com/bookios/codex): runbook'lar ve kararlar

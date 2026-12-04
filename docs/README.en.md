@@ -43,7 +43,6 @@ profile/README.md                   the public face of github.com/bookios
 - [`gubernator`](https://github.com/bookios/gubernator): deployments (Argo CD)
 - [`formae`](https://github.com/bookios/formae): Helm charts
 - [`cor`](https://github.com/bookios/cor): backend: spine API and workers
-- [`fenestra`](https://github.com/bookios/fenestra): website
 - [`tabularium`](https://github.com/bookios/tabularium): backoffice
 - [`auris`](https://github.com/bookios/auris): mobile app
 - [`codex`](https://github.com/bookios/codex): runbooks and decisions

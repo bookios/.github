@@ -43,7 +43,6 @@ profile/README.md                   the public face of github.com/bookios
 - [`gubernator`](https://github.com/bookios/gubernator): развёртывания (Argo CD)
 - [`formae`](https://github.com/bookios/formae): Helm-чарты
 - [`cor`](https://github.com/bookios/cor): бэкенд: API spine и воркеры
-- [`fenestra`](https://github.com/bookios/fenestra): веб-сайт
 - [`tabularium`](https://github.com/bookios/tabularium): бэк-офис
 - [`auris`](https://github.com/bookios/auris): мобильное приложение
 - [`codex`](https://github.com/bookios/codex): ранбуки и решения
