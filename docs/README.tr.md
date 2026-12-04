@@ -11,8 +11,13 @@ GitHub'ın özel organizasyon reposu. Buradaki dosyalar, kendine ait dosyası ol
 ## İçinde neler var
 
 ```
-.github/workflows/build-image.yml   reusable: build ARM64 image, push to ECR through OIDC
+.github/workflows/build-image.yml   reusable: build ARM64 image, push to ECR through OIDC, then scan it
+                                    (Trivy pinned by commit; secret or fixable critical CVE fails)
 .github/workflows/tofu-check.yml    reusable: tofu fmt + validate on pull requests
+.github/workflows/security-scan.yml reusable: Trivy scan for secrets, vulnerable dependencies
+                                    (fails) and misconfigurations (report); every repo calls it
+                                    from its own security.yml on PRs, main and every Monday
+.github/dependabot.yml              weekly updates for the actions used here
 .github/pull_request_template.md
 CONTRIBUTING.md                     branches, commits, reviews
 profile/README.md                   the public face of github.com/bookios
