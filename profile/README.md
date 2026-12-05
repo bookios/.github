@@ -11,5 +11,6 @@ Listen, read and share books together. Turkey first.
 | cor | Backend: spine API, workers (NestJS + Prisma) |
 | tabularium | Backoffice UI and API |
 | auris | iOS and Android apps |
+| observer | Live map of production, runs on your Mac |
 | codex | Handbook: onboarding, runbooks, decisions, platform reference |
 | signal | Office network handbook (modem, Wi-Fi, extender) |
