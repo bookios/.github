@@ -17,7 +17,6 @@
 .github/workflows/security-scan.yml reusable: Trivy scan for secrets, vulnerable dependencies
                                     (fails) and misconfigurations (report); every repo calls it
                                     from its own security.yml on PRs, main and every Monday
-.github/dependabot.yml              weekly updates for the actions used here
 .github/pull_request_template.md
 CONTRIBUTING.md                     branches, commits, reviews
 profile/README.md                   the public face of github.com/bookios
@@ -49,4 +48,4 @@ profile/README.md                   the public face of github.com/bookios
 
 ## Статус
 
-Workflow, шаблон PR, руководство, профиль и Dependabot готовы.
+Workflow, шаблон PR, руководство и профиль готовы.
