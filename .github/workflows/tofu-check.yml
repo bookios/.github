@@ -23,9 +23,13 @@ jobs:
           tofu_version: ${{ inputs.tofu-version }}
       - name: Format
         run: tofu fmt -check -recursive -diff
+      # Each provider is downloaded once, not for every stack: that filled the disk of the runner.
       - name: Validate every stack
+        env:
+          TF_PLUGIN_CACHE_DIR: ${{ runner.temp }}/tofu-plugins
         run: |
           set -e
+          mkdir -p "$TF_PLUGIN_CACHE_DIR"
           for d in stacks/*/; do
             echo "::group::$d"
             tofu -chdir="$d" init -backend=false -input=false >/dev/null
