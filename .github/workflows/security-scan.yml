@@ -25,7 +25,9 @@ env:
   TRIVY_VERSION: v0.76.1
 
 jobs:
+  # Not again after a merge: the pull request was scanned, and the weekly run scans main.
   scan:
+    if: github.event_name != 'push'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
